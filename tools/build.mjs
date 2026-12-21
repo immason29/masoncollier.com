@@ -171,7 +171,7 @@ ${media(p.media)}
   <section class="cs">
     <h2 class="split"><span class="mono">03 / How</span>How it's built</h2>
     <div class="prose">${p.how.map(t => `<p data-reveal>${t}</p>`).join("\n      ")}
-      <p data-reveal><a href="${p.url}" target="_blank" rel="noopener">Visit ${esc(p.host)}</a></p></div>
+      <p data-reveal><a href="${p.url}" target="_blank" rel="noopener">${esc(p.cta || "Visit " + p.host)}</a></p></div>
   </section>${gal}
   <a class="next" href="/work/${next.slug}/" style="--nc:${next.c}"><span class="mono">Next project</span><b>${h1(next.name)}</b></a>
 </div>`;

@@ -383,3 +383,17 @@ body.menu-lock{overflow:hidden}
 .ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1px solid var(--line-2);font-size:15px;white-space:nowrap;transition:border-color .4s,color .4s}
 .ghost:hover{border-color:var(--c,var(--volt));color:var(--c,var(--volt))}
 @media (max-width:1100px){.card__role{display:none}}
+@media (max-width:760px){
+  .foot__bar{gap:4px 18px}
+  .foot__bar a,.crumbs a,.menu__foot a,.metabar a,.prose a,.sec__head a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .foot__bar a,.foot__bar span{padding-block:10px}
+  .card__foot{flex-wrap:wrap}
+  .card__links{flex-wrap:wrap}
+  .pill,.ghost{min-height:44px}
+  .copy{min-height:40px;padding:8px 14px}
+  .phero{padding-top:120px}
+  .phero__lede{font-size:21px}
+  .cs{padding-top:72px}
+  .next b{font-size:16vw}
+}
+.nav{mix-blend-mode:normal;color:var(--bone)}

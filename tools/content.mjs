@@ -144,7 +144,7 @@ export const PROJECTS = [
   {
     slug: "wrench-crew", name: ["Wrench ", "Crew"], title: "Wrench Crew", c: "#FFC53D", tint: "255,197,61",
     year: "2026", status: "On Roblox", role: "Game design, scripting",
-    stack: "Roblox Studio, Luau", url: "https://www.roblox.com/games/132265305304097/Wrench-Crew", host: "Play on Roblox",
+    stack: "Roblox Studio, Luau", url: "https://www.roblox.com/games/132265305304097/Wrench-Crew", host: "Roblox", cta: "Play Wrench Crew on Roblox",
     kind: "VideoGame",
     short: "A co-op auto repair game on Roblox.",
     lede: "A co-op auto repair game on Roblox, made with Synapse Studios.",
