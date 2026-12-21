@@ -26,6 +26,11 @@ export default {
     if (url.pathname === "/index.html") return Response.redirect(new URL("/", url).toString(), 301);
 
     const res = await env.ASSETS.fetch(request);
+    // assets answer /work/rally with a temporary redirect; make it permanent for search engines
+    if (res.status === 307 || res.status === 308) {
+      const loc = res.headers.get("location");
+      if (loc) return new Response(null, { status: 301, headers: { location: loc, "cache-control": "public, max-age=86400" } });
+    }
     const out = new Response(res.body, res);
     const h = out.headers;
     h.set("content-security-policy", CSP);
