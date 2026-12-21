@@ -1,0 +1,16 @@
+# Mason Collier
+
+> Mason Collier is the founder of Gridhouse LLC (Sheridan, Wyoming). He designs, builds and runs software and IT for businesses in Seminole County, Orange County (Orlando) and Palm Beach County (Jupiter), Florida, and in Hendersonville and western North Carolina.
+
+## Work
+- [AutoDX](https://getautodx.com/): auto repair shop management software for independent shops.
+- [Rally](https://playrally.us/): live quiz games for classrooms, no student accounts.
+- [SentinelGrid](https://sentinelgrid.us/): managed IT and help desk for small and medium businesses.
+- [Hoalo](https://gethoalo.com/): portal for self-managed HOAs.
+- [VerifyBlox](https://verifyblox.xyz/): links Roblox and Discord accounts.
+- [Wrench Crew](https://www.roblox.com/games/132265305304097/Wrench-Crew): co-op auto repair game on Roblox, with Synapse Studios.
+- [Gridhouse LLC](https://gridhousellc.com/): the company behind all of the above.
+
+## Contact
+- Email: mason@masoncollier.com
+- Site: https://masoncollier.com/
