@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url>
-    <loc>https://masoncollier.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <image:image><image:loc>https://masoncollier.com/og.jpg</image:loc></image:image>
-    <image:image><image:loc>https://masoncollier.com/shots/sentinelgrid.jpg</image:loc></image:image>
-    <image:image><image:loc>https://masoncollier.com/shots/hoalo.jpg</image:loc></image:image>
-    <image:image><image:loc>https://masoncollier.com/shots/verifyblox.jpg</image:loc></image:image>
-    <image:image><image:loc>https://masoncollier.com/shots/gridhouse.jpg</image:loc></image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://masoncollier.com/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/og.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://masoncollier.com/work/autodx/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/film/autodx.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/rally/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/film/rally.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/sentinelgrid/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/shots/sentinelgrid.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/hoalo/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/shots/hoalo.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/verifyblox/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/shots/verifyblox.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/wrench-crew/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/film/wrench.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/work/gridhouse/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://masoncollier.com/shots/gridhouse.jpg</image:loc></image:image></url>
+  <url><loc>https://masoncollier.com/about/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://masoncollier.com/now/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://masoncollier.com/uses/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

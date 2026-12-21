@@ -8,7 +8,8 @@
 
   /* ---------- intro: lift the curtain once fonts are in ---------- */
   const ready = () => requestAnimationFrame(() => document.body.classList.add("is-ready"));
-  if (reduce) ready();
+  const seen = (() => { try { const v = sessionStorage.getItem("mc:seen"); sessionStorage.setItem("mc:seen", "1"); return v; } catch { return null; } })();
+  if (reduce || seen || !document.querySelector(".intro")) { doc.classList.add("no-intro"); ready(); }
   else Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1400))])
     .then(() => setTimeout(ready, 650));
 
@@ -144,7 +145,9 @@
   addEventListener("resize", layout);
   addEventListener("load", layout);
 
-  const setTint = rgb => { if (rgb !== tint) { tint = rgb; wash.style.setProperty("--tint", rgb); doc.style.setProperty("--tint", rgb); } };
+  const pmedia = [...document.querySelectorAll("[data-pmedia]")];
+  const setTint = rgb => { if (rgb !== tint && wash) { tint = rgb; wash.style.setProperty("--tint", rgb); doc.style.setProperty("--tint", rgb); } };
+  if (doc.dataset.tint) setTint(doc.dataset.tint);
 
   const frame = () => {
     const y = scrollY;
@@ -180,9 +183,17 @@
       if (r.top < vh * .55 && r.bottom > vh * .3) active = c;
     }
     const work = document.getElementById("work");
-    const wr = work.getBoundingClientRect();
-    if (active && wr.top < vh * .5 && wr.bottom > vh * .5) setTint(active.dataset.tint);
-    else setTint("212,255,63");
+    if (work && cards.length) {
+      const wr = work.getBoundingClientRect();
+      if (active && wr.top < vh * .5 && wr.bottom > vh * .5) setTint(active.dataset.tint);
+      else setTint(doc.dataset.tint || "212,255,63");
+    }
+
+    // case-study media: gentle zoom-out as it scrolls in
+    for (const m of pmedia) {
+      const r = m.getBoundingClientRect();
+      m.style.setProperty("--mp", clamp((vh - r.top) / (vh + r.height * .3), 0, 1).toFixed(3));
+    }
 
     // horizontal track
     if (hz && hzMax) {
@@ -206,6 +217,47 @@
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+
+  /* ---------- mobile menu ---------- */
+  const mbtn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
+  if (mbtn && menu) {
+    const set = open => {
+      mbtn.setAttribute("aria-expanded", open); menu.hidden = false;
+      requestAnimationFrame(() => doc.classList.toggle("menu-open", open));
+      document.body.classList.toggle("menu-lock", open);
+      if (!open) setTimeout(() => { if (!doc.classList.contains("menu-open")) menu.hidden = true; }, 700);
+      else menu.querySelector("a").focus({ preventScroll: true });
+    };
+    mbtn.addEventListener("click", () => set(mbtn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && doc.classList.contains("menu-open")) { set(false); mbtn.focus(); } });
+  }
+
+  /* ---------- work list: image follows the pointer ---------- */
+  const peek = document.querySelector(".peek");
+  if (peek && fine) {
+    const img = peek.querySelector("img");
+    let px = 0, py = 0, qx = 0, qy = 0;
+    addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; }, { passive: true });
+    const pl = () => { qx += (px - qx) * .14; qy += (py - qy) * .14; peek.style.left = qx + "px"; peek.style.top = qy + "px"; requestAnimationFrame(pl); };
+    pl();
+    document.querySelectorAll("[data-peek]").forEach(a => {
+      a.addEventListener("pointerenter", () => { img.src = a.dataset.peek; peek.classList.add("on"); });
+      a.addEventListener("pointerleave", () => peek.classList.remove("on"));
+    });
+  }
+
+  /* ---------- timeline fills as you read ---------- */
+  const tl = document.querySelector(".tl");
+  if (tl) {
+    tl.querySelectorAll("li").forEach(li => io.observe(li));
+    const tick = () => {
+      const r = tl.getBoundingClientRect();
+      tl.style.setProperty("--tp", clamp((innerHeight * .75 - r.top) / r.height, 0, 1).toFixed(3));
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
 
   /* ---------- anchor links: smooth, offset-free ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
